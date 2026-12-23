@@ -154,17 +154,17 @@ html,body{height:100%;background:var(--navy);color:var(--text);font-family:"DM S
     <div class="sc-grid">
       <div class="sc" style="border-color:rgba(233,30,140,0.3)" onclick="startSession('A')">
         <div class="sc-label" style="color:var(--pink)">Session A</div>
-        <div class="sc-ath">Xavier + Gabby</div>
-        <div class="sc-type" style="color:var(--pink)">🏃 In-Season Track</div>
+        <div class="sc-ath">Alex + Blake</div>
+        <div class="sc-type" style="color:var(--pink)">🏃 Speed + Strength</div>
       </div>
       <div class="sc" style="border-color:rgba(0,180,216,0.3)" onclick="startSession('B')">
         <div class="sc-label" style="color:var(--teal)">Session B</div>
-        <div class="sc-ath">Joey + Vera</div>
+        <div class="sc-ath">Casey + Drew</div>
         <div class="sc-type" style="color:var(--teal)">💪 Strength</div>
       </div>
       <div class="sc" style="border-color:rgba(156,111,255,0.3)" onclick="startSession('C')">
         <div class="sc-label" style="color:var(--purple)">Session C</div>
-        <div class="sc-ath">Joey Solo</div>
+        <div class="sc-ath">Casey Solo</div>
         <div class="sc-type" style="color:var(--purple)">💪 Heavy Day</div>
       </div>
       <div class="sc" style="border-color:rgba(232,168,56,0.3)" onclick="go('s-athletes')">
@@ -325,18 +325,19 @@ html,body{height:100%;background:var(--navy);color:var(--text);font-family:"DM S
 
 <script>
 // ═══════════════════════════ DATA ════════════════════════════
+// Made-up sample athletes and numbers, not real people
 const ATH = {
-  Xavier:{color:"#1e90ff",bg:"rgba(30,144,255,0.12)",age:13,school:"Middle School",sport:"Track & Field — Mid/Long",sess:"A",status:"IN SEASON",
-    prs:{"Bench Press":{v:55,u:"lbs",d:"02/2026"},"Overhead Press":{v:15,u:"lbs",d:"02/2026"},"Squat":{v:95,u:"lbs",d:"02/2026"},"Deadlift":{v:105,u:"lbs",d:"02/15/26"},"Hack Squat":{v:55,u:"lbs",d:"02/2026"},"Pull-Ups":{v:6,u:"reps",d:"02/2026",note:"grn→purp band"},"Mile Time":{v:"7:47",u:"min",d:"02/2026",lo:true},"200m":{v:"30.42",u:"sec",d:"02/24/26",lo:true}},
-    hist:[{d:"02/24/26",l:"200m",v:"30.42 sec",n:"First meet 🏆"},{d:"02/15/26",l:"Deadlift",v:"105 lbs",n:"PR"}]},
-  Gabby:{color:"#e91e8c",bg:"rgba(233,30,140,0.12)",age:16,school:"High School",sport:"Basketball + T&F — IN SEASON",sess:"A",status:"IN SEASON",
-    prs:{"Bench Press":{v:65,u:"lbs",d:"02/2026"},"Overhead Press":{v:15,u:"lbs",d:"02/2026"},"Squat":{v:135,u:"lbs",d:"02/2026"},"Deadlift":{v:90,u:"lbs",d:"02/2026"},"Hack Squat":{v:70,u:"lbs",d:"02/2026"},"Pull-Ups":{v:2,u:"reps",d:"02/2026",note:"grn band"},"Mile Time":{v:"8:41",u:"min",d:"02/2026",lo:true}},
+  Alex:{color:"#1e90ff",bg:"rgba(30,144,255,0.12)",age:18,school:"Sample School",sport:"Track (sample)",sess:"A",status:"IN SEASON",
+    prs:{"Bench Press":{v:100,u:"lbs",d:"01/2026"},"Overhead Press":{v:50,u:"lbs",d:"01/2026"},"Squat":{v:150,u:"lbs",d:"01/2026"},"Deadlift":{v:200,u:"lbs",d:"01/2026"},"Hack Squat":{v:100,u:"lbs",d:"01/2026"},"Pull-Ups":{v:5,u:"reps",d:"01/2026"},"Mile Time":{v:"9:00",u:"min",d:"01/2026",lo:true},"200m":{v:"35.00",u:"sec",d:"01/2026",lo:true}},
+    hist:[{d:"01/2026",l:"Deadlift",v:"200 lbs",n:"Sample PR"}]},
+  Blake:{color:"#e91e8c",bg:"rgba(233,30,140,0.12)",age:18,school:"Sample School",sport:"Basketball (sample)",sess:"A",status:"IN SEASON",
+    prs:{"Bench Press":{v:110,u:"lbs",d:"01/2026"},"Overhead Press":{v:55,u:"lbs",d:"01/2026"},"Squat":{v:160,u:"lbs",d:"01/2026"},"Deadlift":{v:210,u:"lbs",d:"01/2026"},"Hack Squat":{v:110,u:"lbs",d:"01/2026"},"Pull-Ups":{v:6,u:"reps",d:"01/2026"},"Mile Time":{v:"9:30",u:"min",d:"01/2026",lo:true}},
     hist:[]},
-  Joey:{color:"#00b4d8",bg:"rgba(0,180,216,0.12)",age:17,school:"High School",sport:"Swim & Dive — OFF SEASON",sess:"B+C",status:"OFF SEASON",
-    prs:{"Bench Press":{v:135,u:"lbs",d:"02/2026"},"Overhead Press":{v:20,u:"lbs",d:"02/2026"},"Squat":{v:185,u:"lbs",d:"02/2026"},"Deadlift":{v:285,u:"lbs",d:"02/15/26"},"Hack Squat":{v:90,u:"lbs",d:"02/2026"},"Pull-Ups":{v:6,u:"reps",d:"02/2026",note:"purp band"},"Mile Time":{v:"8:07",u:"min",d:"02/08/26",lo:true}},
-    hist:[{d:"02/15/26",l:"Deadlift",v:"285 lbs",n:"PR 🔥"},{d:"02/08/26",l:"Mile Time",v:"8:07",n:"Baseline"}]},
-  Vera:{color:"#2ecc71",bg:"rgba(46,204,113,0.12)",age:13,school:"Middle School",sport:"T&F — Discus Throw",sess:"B",status:"DISCUS SEASON",
-    prs:{"Bench Press":{v:75,u:"lbs",d:"02/2026"},"Overhead Press":{v:15,u:"lbs",d:"02/2026"},"Squat":{v:95,u:"lbs",d:"02/2026"},"Deadlift":{v:95,u:"lbs",d:"02/2026"},"Hack Squat":{v:55,u:"lbs",d:"02/2026"},"Pull-Ups":{v:2,u:"reps",d:"02/2026",note:"grn band"}},
+  Casey:{color:"#00b4d8",bg:"rgba(0,180,216,0.12)",age:18,school:"Sample School",sport:"General Strength (sample)",sess:"B+C",status:"OFF SEASON",
+    prs:{"Bench Press":{v:120,u:"lbs",d:"01/2026"},"Overhead Press":{v:60,u:"lbs",d:"01/2026"},"Squat":{v:170,u:"lbs",d:"01/2026"},"Deadlift":{v:220,u:"lbs",d:"01/2026"},"Hack Squat":{v:120,u:"lbs",d:"01/2026"},"Pull-Ups":{v:7,u:"reps",d:"01/2026"},"Mile Time":{v:"10:00",u:"min",d:"01/2026",lo:true}},
+    hist:[{d:"01/2026",l:"Squat",v:"170 lbs",n:"Sample PR"}]},
+  Drew:{color:"#2ecc71",bg:"rgba(46,204,113,0.12)",age:18,school:"Sample School",sport:"General Power (sample)",sess:"B",status:"OFF SEASON",
+    prs:{"Bench Press":{v:130,u:"lbs",d:"01/2026"},"Overhead Press":{v:65,u:"lbs",d:"01/2026"},"Squat":{v:180,u:"lbs",d:"01/2026"},"Deadlift":{v:230,u:"lbs",d:"01/2026"},"Hack Squat":{v:130,u:"lbs",d:"01/2026"},"Pull-Ups":{v:8,u:"reps",d:"01/2026"}},
     hist:[]}
 };
 
@@ -344,16 +345,16 @@ const TIMED = new Set(["Mile Time","200m","100m","60m","40 Yard Dash","Mile / 16
 
 // Session definitions
 const SESS = {
-  A:{label:"Session A",athletes:["Xavier","Gabby"],color:"#e91e8c",hasSprint:true,
+  A:{label:"Session A",athletes:["Alex","Blake"],color:"#e91e8c",hasSprint:true,
     day1:[{n:"Bench Press",s:"5x5",p:"60-70%"},{n:"Overhead Press",s:"3x8",p:"—"},{n:"Pull-Ups",s:"4x6",p:"BW/Band"}],
     day2:[{n:"Squat",s:"4x4",p:"60-65%"},{n:"Deadlift",s:"3x4",p:"60-65%"},{n:"Hack Squat",s:"3x5",p:"—"},{n:"Bulgarian Split Squat",s:"3x6",p:"ea leg"}],
     vmax:["Resisted Sprint 10yd","Resisted Sprint 20yd","Power Skip","Box Jump","Bounding","Broad Jump","Ankle Stiffness"]},
-  B:{label:"Session B",athletes:["Joey","Vera"],color:"#00b4d8",hasSprint:false,
+  B:{label:"Session B",athletes:["Casey","Drew"],color:"#00b4d8",hasSprint:false,
     day1:[{n:"Bench Press",s:"5x5",p:"60-70%"},{n:"Overhead Press",s:"3x8",p:"—"},{n:"Pull-Ups",s:"4x6",p:"BW/Band"},{n:"DB Row",s:"3x10",p:"ea arm"}],
     day2:[{n:"Squat",s:"5x5",p:"65-75%"},{n:"Deadlift",s:"5x4",p:"65-75%"},{n:"Hack Squat",s:"3x5",p:"—"},{n:"RDL",s:"3x8",p:"—"},{n:"Rotational Med Ball Throw",s:"4x6",p:"ea side"}],
     vmax:["Box Jump","Power Skip","Rotational Med Ball Throw","Bounding"],
     runDists:["Mile / 1600m"]},
-  C:{label:"Session C (Joey Solo)",athletes:["Joey"],color:"#9c6fff",hasSprint:false,
+  C:{label:"Session C (Casey Solo)",athletes:["Casey"],color:"#9c6fff",hasSprint:false,
     day1:[{n:"Bench Press",s:"5x5",p:"70-80%"},{n:"Incline DB Press",s:"3x8",p:"—"},{n:"Overhead Press",s:"3x8",p:"—"},{n:"Pull-Ups",s:"4x6",p:"Unassisted goal"},{n:"DB Row",s:"3x10",p:"—"}],
     day2:[{n:"Squat",s:"5x5",p:"70-80%"},{n:"Deadlift",s:"5x4",p:"75-85%"},{n:"Hack Squat",s:"4x5",p:"—"},{n:"RDL",s:"3x8",p:"—"},{n:"Leg Press",s:"3x10",p:"accessory"}],
     vmax:[],runDists:["Mile / 1600m"]}
@@ -361,14 +362,14 @@ const SESS = {
 
 // Phase data — start dates drive auto-advancement
 const PHASES = {
-  "Xavier + Gabby":{color:"#e91e8c",totalWeeks:6,start:new Date("2026-02-08"),
+  "Alex + Blake":{color:"#e91e8c",totalWeeks:6,start:new Date("2026-02-08"),
     weeks:[
       {wk:1,theme:"Establish",upper:"60-65%",lower:"60-65%",vmax:"Box Jump 3x6, Power Skip 3x8",note:"Set sprint baselines",
        sprint:{dists:["100m","200m"],reps:2,rest:"Full (3-4 min)",target:"Baseline — just log times, no pressure"}},
       {wk:2,theme:"Establish",upper:"60-65%",lower:"60-65%",vmax:"Raptor — Resisted Sprint 10yd 4x4",note:"Normal progression",
        sprint:{dists:["100m","200m"],reps:3,rest:"Full (3-4 min)",target:"Beat baseline times from Week 1"}},
       {wk:3,theme:"Sharpen",upper:"65-70%",lower:"62-67%",vmax:"Raptor — Bound 3x6, Box Jump 3x8",note:"Bump bench/OHP slightly",
-       sprint:{dists:["200m","300m"],reps:3,rest:"Full (4-5 min)",target:"Xavier <29.5 / Gabby sub-baseline+1sec"}},
+       sprint:{dists:["200m","300m"],reps:3,rest:"Full (4-5 min)",target:"Beat baseline times"}},
       {wk:4,theme:"Sharpen",upper:"65-70%",lower:"60-65%",vmax:"Raptor — Resisted 20yd 4x4, Broad Jump 3x5",note:"Hold lower flat",
        sprint:{dists:["100m","400m"],reps:3,rest:"3 min between 100s, full before 400",target:"100m max effort / 400m at tempo pace"}},
       {wk:5,theme:"Taper",upper:"60-65%",lower:"55-60%",vmax:"Light — Ankle Stiff 3x10, Power Skip 2x6",note:"Reduce sets — protect legs",
@@ -376,7 +377,7 @@ const PHASES = {
       {wk:6,theme:"PEAK",upper:"55-60%",lower:"50-55%",vmax:"2-3 drills only, light band",note:"Lift only if not race day",
        sprint:{dists:["60m"],reps:2,rest:"Full",target:"Shakeout only — save everything for race"}}
     ]},
-  "Joey":{color:"#00b4d8",totalWeeks:10,start:new Date("2026-02-22"),
+  "Casey":{color:"#00b4d8",totalWeeks:10,start:new Date("2026-02-22"),
     weeks:[
       {wk:1,theme:"Base",upper:"65%",lower:"65-70%",vmax:"—",note:"Build consistency, log every set"},
       {wk:2,theme:"Base",upper:"67%",lower:"67-72%",vmax:"—",note:"Small weight jumps only"},
@@ -389,14 +390,14 @@ const PHASES = {
       {wk:9,theme:"Peak",upper:"85%+",lower:"88-92%",vmax:"—",note:"Deadlift max test"},
       {wk:10,theme:"DELOAD",upper:"50-55%",lower:"50-55%",vmax:"—",note:"Retest all lifts — log final PRs"}
     ]},
-  "Vera":{color:"#2ecc71",totalWeeks:10,start:new Date("2026-02-22"),
+  "Drew":{color:"#2ecc71",totalWeeks:10,start:new Date("2026-02-22"),
     weeks:[
-      {wk:1,theme:"Base",upper:"65%",lower:"65%",vmax:"Rotational throw 4x6",note:"Full health — establish all baselines"},
+      {wk:1,theme:"Base",upper:"65%",lower:"65%",vmax:"Rotational throw 4x6",note:"Establish all baselines"},
       {wk:2,theme:"Base",upper:"67%",lower:"67%",vmax:"Rotational throw 4x6, Power Skip 3x8",note:"Small weight jumps"},
-      {wk:3,theme:"Base",upper:"70%",lower:"70%",vmax:"Rotational throw 4x8, Box Jump 3x6",note:"Progress OHP to 20s this week"},
-      {wk:4,theme:"Accum",upper:"72-75%",lower:"72%",vmax:"Rotational throw 4x8, Bound 3x6",note:"Bench PR attempt — she is strong"},
+      {wk:3,theme:"Base",upper:"70%",lower:"70%",vmax:"Rotational throw 4x8, Box Jump 3x6",note:"Progress OHP this week"},
+      {wk:4,theme:"Accum",upper:"72-75%",lower:"72%",vmax:"Rotational throw 4x8, Bound 3x6",note:"Bench PR attempt"},
       {wk:5,theme:"Accum",upper:"75%",lower:"75%",vmax:"Med Ball Slam 3x8, Rotational throw 4x8",note:"Push lower — DL and squat"},
-      {wk:6,theme:"Accum",upper:"78%",lower:"78%",vmax:"Rotational throw 5x6 heavy",note:"Power focus — discus carryover"},
+      {wk:6,theme:"Accum",upper:"78%",lower:"78%",vmax:"Rotational throw 5x6 heavy",note:"Power focus"},
       {wk:7,theme:"Peak",upper:"80%",lower:"80%",vmax:"Full power circuit",note:"Bench + DL PR attempts"},
       {wk:8,theme:"Peak",upper:"82%",lower:"82%",vmax:"Full power circuit",note:"Squat PR attempt"},
       {wk:9,theme:"Peak",upper:"85%",lower:"83%",vmax:"—",note:"Max strength test week"},
@@ -576,58 +577,58 @@ function curWeek(p){
 function renderPhase(){
   let html="";
 
-  // ── Xavier + Gabby ──────────────────────────────────
-  const xg=PHASES["Xavier + Gabby"],xgW=curWeek(xg),xgPct=Math.round((xgW-1)/xg.totalWeeks*100),xgCur=xg.weeks[xgW-1];
-  html+=phaseCard("Xavier + Gabby",xg,xgW,xgPct);
-  if(xgCur){
+  // ── Alex + Blake ──────────────────────────────────
+  const ab=PHASES["Alex + Blake"],abW=curWeek(ab),abPct=Math.round((abW-1)/ab.totalWeeks*100),abCur=ab.weeks[abW-1];
+  html+=phaseCard("Alex + Blake",ab,abW,abPct);
+  if(abCur){
     html+=`<div class="wk-detail" style="border-color:rgba(233,30,140,0.25);">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1.5px;color:#e91e8c;margin-bottom:10px;">📋 WEEK ${xgCur.wk} — ${xgCur.theme}</div>
-      <div class="wk-row"><div class="wk-label">Upper</div><div class="wk-val" style="color:#e91e8c;font-family:'JetBrains Mono',monospace;">${xgCur.upper}</div></div>
-      <div class="wk-row"><div class="wk-label">Lower</div><div class="wk-val" style="color:#e91e8c;font-family:'JetBrains Mono',monospace;">${xgCur.lower}</div></div>
-      <div class="wk-row"><div class="wk-label">Vertimax</div><div class="wk-val">${xgCur.vmax}</div></div>
-      ${xgCur.sprint?`<div class="wk-row" style="align-items:flex-start;"><div class="wk-label">Sprint Workout</div><div class="wk-val"><span style="color:var(--accent);font-weight:700;">${xgCur.sprint.dists.join(" + ")}</span><br><span style="font-size:11px;color:var(--muted);">${xgCur.sprint.reps} reps each · ${xgCur.sprint.rest}</span><br><span style="font-size:11px;color:var(--text);">${xgCur.sprint.target}</span></div></div>`:""}
-      <div class="wk-row"><div class="wk-label">Note</div><div class="wk-val" style="color:var(--accent);">${xgCur.note}</div></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1.5px;color:#e91e8c;margin-bottom:10px;">📋 WEEK ${abCur.wk} — ${abCur.theme}</div>
+      <div class="wk-row"><div class="wk-label">Upper</div><div class="wk-val" style="color:#e91e8c;font-family:'JetBrains Mono',monospace;">${abCur.upper}</div></div>
+      <div class="wk-row"><div class="wk-label">Lower</div><div class="wk-val" style="color:#e91e8c;font-family:'JetBrains Mono',monospace;">${abCur.lower}</div></div>
+      <div class="wk-row"><div class="wk-label">Vertimax</div><div class="wk-val">${abCur.vmax}</div></div>
+      ${abCur.sprint?`<div class="wk-row" style="align-items:flex-start;"><div class="wk-label">Sprint Workout</div><div class="wk-val"><span style="color:var(--accent);font-weight:700;">${abCur.sprint.dists.join(" + ")}</span><br><span style="font-size:11px;color:var(--muted);">${abCur.sprint.reps} reps each · ${abCur.sprint.rest}</span><br><span style="font-size:11px;color:var(--text);">${abCur.sprint.target}</span></div></div>`:""}
+      <div class="wk-row"><div class="wk-label">Note</div><div class="wk-val" style="color:var(--accent);">${abCur.note}</div></div>
     </div>`;
   }
 
-  // ── Joey + Vera side by side ─────────────────────────
-  const jp=PHASES["Joey"],vp=PHASES["Vera"];
-  const jW=curWeek(jp),vW=curWeek(vp);
-  const jPct=Math.round((jW-1)/jp.totalWeeks*100),vPct=Math.round((vW-1)/vp.totalWeeks*100);
-  const jCur=jp.weeks[jW-1],vCur=vp.weeks[vW-1];
+  // ── Casey + Drew side by side ─────────────────────────
+  const cp=PHASES["Casey"],dp=PHASES["Drew"];
+  const cW=curWeek(cp),dW=curWeek(dp);
+  const cPct=Math.round((cW-1)/cp.totalWeeks*100),dPct=Math.round((dW-1)/dp.totalWeeks*100);
+  const cCur=cp.weeks[cW-1],dCur=dp.weeks[dW-1];
 
   // Combined progress card
   html+=`<div class="phase-card" style="border-color:rgba(0,180,216,0.2);margin-top:8px;">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
       <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:#00b4d8">Joey</div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Wk ${jW} of ${jp.totalWeeks} · ${jCur?jCur.theme:''}</div>
-        <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${jPct}%;background:#00b4d8;border-radius:3px;"></div></div>
-        <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;">${jp.weeks.map((w,i)=>`<div class="wk-dot ${i<jW-1?"done":""} ${i===jW-1?"cur":""}" onclick="wkAlert('Joey',${i})" style="width:26px;height:26px;font-size:12px;">${w.wk}</div>`).join("")}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:#00b4d8">Casey</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Wk ${cW} of ${cp.totalWeeks} · ${cCur?cCur.theme:''}</div>
+        <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${cPct}%;background:#00b4d8;border-radius:3px;"></div></div>
+        <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;">${cp.weeks.map((w,i)=>`<div class="wk-dot ${i<cW-1?"done":""} ${i===cW-1?"cur":""}" onclick="wkAlert('Casey',${i})" style="width:26px;height:26px;font-size:12px;">${w.wk}</div>`).join("")}</div>
       </div>
       <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:#2ecc71">Vera</div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Wk ${vW} of ${vp.totalWeeks} · ${vCur?vCur.theme:''}</div>
-        <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${vPct}%;background:#2ecc71;border-radius:3px;"></div></div>
-        <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;">${vp.weeks.map((w,i)=>`<div class="wk-dot ${i<vW-1?"done":""} ${i===vW-1?"cur":""}" onclick="wkAlert('Vera',${i})" style="width:26px;height:26px;font-size:12px;">${w.wk}</div>`).join("")}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1.5px;color:#2ecc71">Drew</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Wk ${dW} of ${dp.totalWeeks} · ${dCur?dCur.theme:''}</div>
+        <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${dPct}%;background:#2ecc71;border-radius:3px;"></div></div>
+        <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;">${dp.weeks.map((w,i)=>`<div class="wk-dot ${i<dW-1?"done":""} ${i===dW-1?"cur":""}" onclick="wkAlert('Drew',${i})" style="width:26px;height:26px;font-size:12px;">${w.wk}</div>`).join("")}</div>
       </div>
     </div>
   </div>`;
 
-  // Joey + Vera current week side by side detail
-  if(jCur && vCur){
+  // Casey + Drew current week side by side detail
+  if(cCur && dCur){
     html+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
       <div class="wk-detail" style="border-color:rgba(0,180,216,0.3);">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:#00b4d8;margin-bottom:8px;">💪 Joey — Wk ${jW}</div>
-        <div class="wk-row"><div class="wk-label">Upper</div><div class="wk-val" style="color:#00b4d8;">${jCur.upper}</div></div>
-        <div class="wk-row"><div class="wk-label">Lower</div><div class="wk-val" style="color:#00b4d8;">${jCur.lower}</div></div>
-        <div class="wk-row"><div class="wk-label">Focus</div><div class="wk-val">${jCur.note}</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:#00b4d8;margin-bottom:8px;">💪 Casey — Wk ${cW}</div>
+        <div class="wk-row"><div class="wk-label">Upper</div><div class="wk-val" style="color:#00b4d8;">${cCur.upper}</div></div>
+        <div class="wk-row"><div class="wk-label">Lower</div><div class="wk-val" style="color:#00b4d8;">${cCur.lower}</div></div>
+        <div class="wk-row"><div class="wk-label">Focus</div><div class="wk-val">${cCur.note}</div></div>
       </div>
       <div class="wk-detail" style="border-color:rgba(46,204,113,0.3);">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:#2ecc71;margin-bottom:8px;">🥏 Vera — Wk ${vW}</div>
-        <div class="wk-row"><div class="wk-label">Upper</div><div class="wk-val" style="color:#2ecc71;">${vCur.upper}</div></div>
-        <div class="wk-row"><div class="wk-label">Lower</div><div class="wk-val" style="color:#2ecc71;">${vCur.lower}</div></div>
-        <div class="wk-row"><div class="wk-label">Vertimax</div><div class="wk-val">${vCur.vmax}</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:#2ecc71;margin-bottom:8px;">💪 Drew — Wk ${dW}</div>
+        <div class="wk-row"><div class="wk-label">Upper</div><div class="wk-val" style="color:#2ecc71;">${dCur.upper}</div></div>
+        <div class="wk-row"><div class="wk-label">Lower</div><div class="wk-val" style="color:#2ecc71;">${dCur.lower}</div></div>
+        <div class="wk-row"><div class="wk-label">Vertimax</div><div class="wk-val">${dCur.vmax}</div></div>
       </div>
     </div>`;
   }
@@ -760,7 +761,7 @@ function renderSess(){
 
   // Sprint section (Session A only — rep by rep)
   if(sd.hasSprint){
-    const ph=PHASES["Xavier + Gabby"],wkN=curWeek(ph),wkD=ph.weeks[wkN-1],sw=wkD?.sprint;
+    const ph=PHASES["Alex + Blake"],wkN=curWeek(ph),wkD=ph.weeks[wkN-1],sw=wkD?.sprint;
     html+=`<div class="divider">🏃 Sprint Workout</div>`;
     if(sw){
       html+=`<div class="prescription-box" style="background:rgba(233,30,140,0.08);border:1px solid rgba(233,30,140,0.25);">
